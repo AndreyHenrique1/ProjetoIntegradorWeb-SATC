@@ -1,191 +1,130 @@
-<div align="center">
+# Sistema de Gestão Alfa
 
-# PROJETO INTEGRADOR WEB
+Projeto Integrador de Sistemas Web, do curso de Engenharia de Software da SATC (2026).
 
-### SATC · Engenharia de Software · 2026
+Fizemos esse sistema para a **Alfa Comunicação e Conteúdo**, uma assessoria de comunicação. Antes, a Alfa controlava clientes, jornalistas, veículos e compromissos em ferramentas separadas. Para saber como estava um atendimento, era preciso procurar em vários lugares. A ideia foi juntar tudo num sistema só: os cadastros, a agenda e o histórico de relacionamento com cada cliente e jornalista.
 
-**Sistema Web para Alfa Comunicação e Conteúdo**
+O sistema está no ar e foi validado com a equipe da Alfa no dia 23/11/2026.
 
-<br>
+**Acesse:** https://projetointegradorweb-satc.onrender.com
 
-[![Status](https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-1f6f54?style=for-the-badge)]()
-[![Projeto](https://img.shields.io/badge/PROJETO%20INTEGRADOR-SATC-164a3a?style=for-the-badge)]()
-[![Acesso](https://img.shields.io/badge/ACESSO-SISTEMA%20ONLINE-2340e8?style=for-the-badge)](https://projetointegradorweb-satc.onrender.com/login.html)
-[![GitHub](https://img.shields.io/badge/VERSIONAMENTO-GITHUB-24292f?style=for-the-badge\&logo=github)]()
+> O servidor do Render "dorme" quando fica um tempo sem uso, então o primeiro acesso pode demorar uns 30 a 50 segundos. Depois disso fica normal.
 
-</div>
+## O que dá para fazer no sistema
 
----
-
-## Sobre o projeto
-
-Este repositório contém o desenvolvimento do **Projeto Integrador de Sistemas Web** do curso de Engenharia de Software da SATC.
-
-A aplicação está sendo desenvolvida para a **Alfa Comunicação e Conteúdo**, com base no levantamento dos processos realizados junto à empresa e nas necessidades identificadas durante a análise.
-
-O objetivo é desenvolver uma solução que auxilie na **organização dos processos, centralização das informações e redução de atividades manuais e retrabalho**.
-
-## Acesso ao sistema
-
-O sistema está disponível em: **[https://projetointegradorweb-satc.onrender.com/login.html](https://projetointegradorweb-satc.onrender.com/login.html)**
-
----
-
-## Equipe
-
-<table>
-<tr>
-<td align="center" width="33%">
-
-### Yasmin Morais
-
-Liderança,
-Scrum,
-QA
-
-</td>
-
-<td align="center" width="33%">
-
-### Dyuli Antunes
-
-Front-end
-
-</td>
-
-<td align="center" width="33%">
-
-### Andrey Henrique
-
-Back-end,
-Banco de Dados
-
-</td>
-</tr>
-</table>
-
----
-
-## Arquitetura
-
-A arquitetura do sistema será definida e documentada durante o desenvolvimento, contemplando a comunicação entre as camadas da aplicação, estrutura do banco de dados e organização dos serviços.
-
-```text
-┌───────────────────────────────────────────┐
-│                  CLIENTE                  │
-│                 Front-end                 │
-└─────────────────────┬─────────────────────┘
-                      │
-                      ▼
-┌───────────────────────────────────────────┐
-│                 BACK-END                  │
-│            Regras de negócio              │
-│                   API                     │
-└─────────────────────┬─────────────────────┘
-                      │
-                      ▼
-┌───────────────────────────────────────────┐
-│                BANCO DE DADOS             │
-│          Persistência das informações     │
-└───────────────────────────────────────────┘
-```
-
----
+- **Login** com e-mail e senha. A senha fica salva com bcrypt e a sessão usa token JWT.
+- **Dashboard** com os atendimentos em aberto, as horas do dia, os compromissos de hoje e o total de contatos cadastrados.
+- **Cargos e equipe.** Cada integrante tem um cargo e permissões por tela: sem acesso, só visualizar ou visualizar e editar.
+- **Clientes, veículos e jornalistas.** Os veículos têm tipos, e cada jornalista fica ligado a um veículo. Todas as listas têm busca e filtro por status.
+- **Agenda** com calendário do mês, tags coloridas e status do compromisso (agendado, pendente, concluído ou cancelado). Num compromisso dá para colocar o cliente, o jornalista e quem da equipe participa.
+- **Pendências,** que podem ser marcadas como realizadas pela própria agenda.
+- **Histórico de relacionamento** com filtros por período, funcionário, cliente, veículo, tag e status. Também dá para exportar em PDF.
 
 ## Tecnologias
 
-| Camada | Tecnologia |
-| :------------- | :----------- |
-| Front-end | HTML, CSS, JavaScript |
-| Back-end | Node.js, Express 5 |
-| Banco de dados | MySQL 8, driver mysql2 |
-| Autenticação | JWT, bcrypt |
-| Validação de documentos | @fnando/cpf, @fnando/cnpj |
-| Versionamento | Git / GitHub |
-| Deploy | Render |
+| Parte | O que usamos |
+| --- | --- |
+| Front-end | HTML, CSS e JavaScript puro |
+| Back-end | Node.js com Express 5 |
+| Banco de dados | MySQL 8 (driver mysql2) |
+| Login | JWT e bcrypt |
+| Validação de CPF/CNPJ | @fnando/cpf e @fnando/cnpj |
+| Hospedagem | Render |
 
----
+No começo a ideia era usar React no front. Só que o sistema tem poucas telas e é quase tudo cadastro, então resolvemos fazer em JavaScript puro, sem nenhuma dependência no front. O código ficou separado por camadas (telas, chamadas da API e utilitários), então dá para migrar aos poucos no futuro, se precisar.
 
-## Execução do projeto
+## Estrutura das pastas
 
-### Pré-requisitos
-
-- Node.js instalado, preferencialmente a versão LTS;
-- npm instalado junto com o Node.js;
-- MySQL Server instalado e em execução.
-
-### Instalação das dependências
-
-A partir da raiz do repositório, acesse a pasta do back-end:
-
-```bash
-cd backend
+```text
+backend/
+  src/
+    app.js          sobe o Express, serve o front e registra as rotas
+    config/         conexão com o MySQL
+    controllers/    regras de cada módulo
+    middleware/     verificação do token JWT
+    routes/         rotas da API
+frontend/frontend/
+  index.html        dashboard
+  login.html
+  pages/            telas de usuários, contatos e agenda
+  css/
+  js/api/           um arquivo por módulo, chamando a API com fetch
+  js/pages/         lógica de cada tela
+  js/utils/         máscaras, formatação e funções de interface
 ```
 
-Instale as dependências do projeto:
+O front não precisa de build. O próprio Express serve a pasta `frontend/frontend` junto com a API, então no Render é um serviço só.
+
+## Como rodar na sua máquina
+
+Você vai precisar do Node.js (versão LTS) e do MySQL 8.
+
+**1.** Clone o repositório e instale as dependências do back-end:
 
 ```bash
+git clone https://github.com/AndreyHenrique1/ProjetoIntegradorWeb-SATC.git
+cd ProjetoIntegradorWeb-SATC/backend
 npm install
 ```
 
-Para rodar o projeto:
+**2.** No MySQL, crie o banco `bancoalfa` rodando o script `database/bancoalfa.sql`.
+
+**3.** Por padrão, o back-end conecta em `localhost` com o usuário `root`, a senha `123456` e o banco `bancoalfa` (está em `backend/src/config/database.js`). Se o seu MySQL estiver diferente, defina estas variáveis de ambiente antes de rodar:
+
+| Variável | Para que serve |
+| --- | --- |
+| `DB_HOST` e `DB_PORT` | endereço e porta do MySQL |
+| `DB_USER` e `DB_PASSWORD` | usuário e senha do banco |
+| `DB_NAME` | nome do banco |
+| `JWT_SECRET` | chave usada para assinar o token de login |
+| `PORT` | porta do servidor (o padrão é 3000) |
+
+Obs: quando o `DB_HOST` está definido, a conexão usa SSL. É assim que funciona com o banco na nuvem.
+
+**4.** Suba o servidor:
 
 ```bash
 npm run dev
 ```
 
----
+**5.** Abra http://localhost:3000/login.html no navegador.
 
-## Desenvolvimento
+## Rotas da API
 
-O projeto utiliza **Git e GitHub** para controle de versão e colaboração entre os integrantes.
+Todas as rotas, menos a de login, precisam do header `Authorization: Bearer <token>`.
 
-### Branches
+| Rota | O que faz |
+| --- | --- |
+| `POST /login` | faz o login e devolve o token |
+| `GET /Dashboard` | números do painel inicial |
+| `/usuario/cargo` e `/usuario/equipe` | cadastro de cargos e integrantes |
+| `/contatos/cliente`, `/contatos/veiculo`, `/contatos/tipoVeiculo` e `/contatos/jornalista` | cadastro dos contatos |
+| `/agenda/compromisso` e `/agenda/tag` | compromissos e tags da agenda |
+| `GET /agenda/pendencias` e `PUT /agenda/pendencias/:codigo/realizar` | lista as pendências e marca como realizada |
+| `GET /contatos/historico` | histórico de relacionamento |
 
-As funcionalidades e correções devem ser desenvolvidas em branches próprias antes da integração com a branch principal.
+Os cadastros seguem o mesmo padrão: `GET /` lista, `GET /:codigo` busca um, `POST /` cria, `PUT /:codigo` altera e `DELETE /:codigo` exclui.
 
-```text
-main
-│
-├── feature/nome-da-funcionalidade
-├── feature/nova-tela
-└── fix/correcao
-```
+## Organização da equipe
 
-### Commits
+As tarefas ficaram no Kanban do Jira: [quadro do projeto](https://moraisally3.atlassian.net/jira/software/projects/KAN/boards/1).
 
-Os commits devem descrever de forma objetiva a alteração realizada.
+Cada funcionalidade ou correção foi feita numa branch própria (`feature/...` ou `fix/...`) antes de ir para a `main`. Nos commits usamos prefixos como `feat:`, `fix:` e `docs:`.
 
-```text
-feat: adiciona tela de login
-fix: corrige validação do formulário
-docs: atualiza documentação
-refactor: reorganiza estrutura da API
-```
----
+## O que ficou para depois
 
-## Documentação
+Na validação, a Alfa pediu algumas melhorias. A importação dos cadastros que a empresa já tinha foi feita. As outras ficaram anotadas para as próximas versões:
 
-A documentação técnica do projeto será mantida junto ao desenvolvimento e deverá contemplar os principais aspectos da solução:
+- integração com WhatsApp e e-mail
+- um canal de comunicação com os clientes dentro do sistema
+- controle de horas fora da agenda
+- agendamento com menos etapas
+- comando por voz
 
-* Requisitos
-* Regras de negócio
-* Arquitetura
-* Modelagem do banco de dados
-* Entidades e relacionamentos
-* Diagramas
-* Decisões técnicas
+## Equipe
 
----
+- **Yasmin Rodrigues de Morais**: UI/UX, Scrum Master e QA
+- **Dyuli Antunes Simão**: front-end
+- **Andrey Henrique João**: back-end e banco de dados
 
-<div align="center">
-
-### PROJETO INTEGRADOR · SATC
-
-**Engenharia de Software · 2026**
-
-<br>
-
-`Alfa Comunicação e Conteúdo`
-
-</div>
+Orientador: Prof. Hyan Dias Tavares
