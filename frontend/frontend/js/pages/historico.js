@@ -102,8 +102,20 @@
   $("btnLimpar").addEventListener("click", () => { $("filtros").reset(); carregar(); });
 
   $("btnExportar").addEventListener("click", () => {
-    const w = window.open("", "_blank");
-    if (!w) return;
+    const antigo = document.getElementById("iframeImpressaoPdf");
+    if (antigo) antigo.remove();
+
+    const iframe = document.createElement("iframe");
+    iframe.id = "iframeImpressaoPdf";
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    iframe.setAttribute("aria-hidden", "true");
+    document.body.appendChild(iframe);
+
     const css = `
       <style>
         body{font-family:Arial,Helvetica,sans-serif;color:#111;padding:16px}
@@ -122,10 +134,24 @@
     </div>`;
     const tabela = document.getElementById("tabelaHistorico").outerHTML;
     const periodo = `Exportado em ${new Date().toLocaleString("pt-BR")} · ${esc($("total").textContent || "")}`;
-    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Histórico de relacionamento</title>${css}</head><body>
+
+    const doc = iframe.contentWindow.document;
+    doc.open();
+    doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>Histórico de relacionamento</title>${css}</head><body>
       <h1>Histórico de relacionamento</h1><p>${periodo}</p>${kpis}${tabela}
-      <script>window.onload=()=>{window.print();};<\/script></body></html>`);
-    w.document.close();
+      </body></html>`);
+    doc.close();
+
+    const imprimir = () => {
+      iframe.contentWindow.focus();
+      iframe.contentWindow.print();
+      setTimeout(() => iframe.remove(), 1000);
+    };
+    if (iframe.contentDocument.readyState === "complete") {
+      setTimeout(imprimir, 50);
+    } else {
+      iframe.onload = imprimir;
+    }
   });
 
   carregarFiltros();
