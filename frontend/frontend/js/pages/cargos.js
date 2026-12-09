@@ -29,8 +29,8 @@
         <td data-label="Integrantes ativos">${n} ${n === 1 ? "pessoa" : "pessoas"}</td>
         <td data-label="Status"><span class="pill ${c.status ? "ativo" : "inativo"}">${c.status ? "Ativo" : "Inativo"}</span></td>
         <td class="acoes">
-          <button type="button" class="btn sec peq" data-acao="editar" aria-label="Editar ${esc(c.nome)}">Editar</button>
-          <button type="button" class="btn sec peq" data-acao="excluir" aria-label="Excluir ${esc(c.nome)}">Excluir</button>
+          <button type="button" class="btn sec peq" data-acao="editar" aria-label="Editar ${esc(c.nome)}"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Editar</button>
+          <button type="button" class="btn sec peq" data-acao="excluir" aria-label="Excluir ${esc(c.nome)}"><i class="ph ph-trash" aria-hidden="true"></i>Excluir</button>
         </td>
       </tr>`;
     }).join("");

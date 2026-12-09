@@ -48,8 +48,8 @@
         <td data-label="Cadastro">${p.dataCadastro ? Fmt.data(p.dataCadastro) : "–"}</td>
         <td data-label="Status"><span class="pill ${p.status ? "ativo" : "inativo"}">${p.status ? "Ativo" : "Inativo"}</span></td>
         <td class="acoes">
-          <button type="button" class="btn sec peq" data-acao="editar" aria-label="Editar ${esc(p.nome)}">Editar</button>
-          <button type="button" class="btn sec peq" data-acao="excluir" aria-label="Excluir ${esc(p.nome)}">Excluir</button>
+          <button type="button" class="btn sec peq" data-acao="editar" aria-label="Editar ${esc(p.nome)}"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Editar</button>
+          <button type="button" class="btn sec peq" data-acao="excluir" aria-label="Excluir ${esc(p.nome)}"><i class="ph ph-trash" aria-hidden="true"></i>Excluir</button>
         </td>
       </tr>`).join("");
 
