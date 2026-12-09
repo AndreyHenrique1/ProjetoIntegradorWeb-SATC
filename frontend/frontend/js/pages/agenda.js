@@ -66,7 +66,7 @@
 
     if (!itens.length) {
       const passado = selecionado < hojeISO();
-      $("listaDia").innerHTML = `<li class="vazio-dia">Nenhum compromisso neste dia.${passado ? "" : '<br><button type="button" class="btn sec peq" data-acao="novoDia">Agendar neste dia</button>'}</li>`;
+      $("listaDia").innerHTML = `<li class="vazio-dia">Nenhum compromisso neste dia.${passado ? "" : '<br><button type="button" class="btn sec peq" data-acao="novoDia"><i class="ph ph-plus" aria-hidden="true"></i>Agendar neste dia</button>'}</li>`;
       return;
     }
     $("listaDia").innerHTML = itens.map((c) => {
@@ -85,9 +85,9 @@
           ${equipeTxt ? `<small>Equipe: ${equipeTxt}</small>` : ""}
           ${c.anotacoes ? `<small>${esc(c.anotacoes)}</small>` : ""}
           <div class="item-acoes">
-            ${c.status === "Pendente" ? '<button type="button" class="btn peq" data-acao="concluir">Concluir</button>' : ""}
-            <button type="button" class="btn sec peq" data-acao="editar">Editar</button>
-            <button type="button" class="btn sec peq" data-acao="excluir">Excluir</button>
+            ${c.status === "Pendente" ? '<button type="button" class="btn peq" data-acao="concluir"><i class="ph ph-check" aria-hidden="true"></i>Concluir</button>' : ""}
+            <button type="button" class="btn sec peq" data-acao="editar"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Editar</button>
+            <button type="button" class="btn sec peq" data-acao="excluir"><i class="ph ph-trash" aria-hidden="true"></i>Excluir</button>
           </div>
         </div>
       </li>`;
@@ -387,8 +387,8 @@
         <td data-label="Cor">${esc(t.corNome || t.cor || "")}</td>
         <td data-label="Status"><span class="pill ${t.status ? "ativo" : "inativo"}">${t.status ? "Ativa" : "Inativa"}</span></td>
         <td class="acoes">
-          <button type="button" class="btn sec peq" data-tag-acao="editar" aria-label="Editar ${esc(t.nome)}">Editar</button>
-          <button type="button" class="btn sec peq" data-tag-acao="excluir" aria-label="Excluir ${esc(t.nome)}">Excluir</button>
+          <button type="button" class="btn sec peq" data-tag-acao="editar" aria-label="Editar ${esc(t.nome)}"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Editar</button>
+          <button type="button" class="btn sec peq" data-tag-acao="excluir" aria-label="Excluir ${esc(t.nome)}"><i class="ph ph-trash" aria-hidden="true"></i>Excluir</button>
         </td>
       </tr>`).join("");
     const estado = $("estadoTags");

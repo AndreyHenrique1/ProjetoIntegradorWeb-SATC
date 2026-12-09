@@ -34,8 +34,8 @@
         <td data-label="Telefone">${esc(j.telefone)}</td>
         <td data-label="Status"><span class="pill ${j.status ? "ativo" : "inativo"}">${j.status ? "Ativo" : "Inativo"}</span></td>
         <td class="acoes">
-          <button type="button" class="btn sec peq" data-acao="editar" aria-label="Editar ${esc(j.nome)}">Editar</button>
-          <button type="button" class="btn sec peq" data-acao="excluir" aria-label="Excluir ${esc(j.nome)}">Excluir</button>
+          <button type="button" class="btn sec peq" data-acao="editar" aria-label="Editar ${esc(j.nome)}"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Editar</button>
+          <button type="button" class="btn sec peq" data-acao="excluir" aria-label="Excluir ${esc(j.nome)}"><i class="ph ph-trash" aria-hidden="true"></i>Excluir</button>
         </td>
       </tr>`).join("");
 

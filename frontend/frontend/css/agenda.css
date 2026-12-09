@@ -12,7 +12,7 @@
 .dia{min-height:96px;border:1px solid var(--linha);border-radius:10px;background:var(--card);padding:6px;display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;cursor:pointer;color:var(--texto);overflow:hidden}
 .dia:hover{background:#f8f9fd}
 .dia.fora{background:var(--fundo);color:#a3abc0}
-.dia.sel{border-color:var(--azul);box-shadow:0 0 0 2px var(--azul)}
+.dia.sel{border:2px solid var(--azul);background:var(--azul-claro)}
 .dia .num{font-size:13px;font-weight:700;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
 .dia.hoje .num{background:var(--azul);color:#fff}
 .evts{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -35,7 +35,7 @@
 .item-dia small{display:block;color:var(--suave);font-size:13px}
 .item-acoes{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .pill.st-agendado{background:var(--azul-claro);color:var(--azul-esc)}
-.pill.st-pendente{background:#fff0d6;color:#9a5b00}
+.pill.st-pendente{background:var(--amarelo-claro);color:var(--amarelo-texto)}
 .pill.st-concluido{background:#dcf5ea;color:#0b7a50}
 .pill.st-cancelado{background:#eceff6;color:var(--suave)}
 .vazio-dia{text-align:center;color:var(--suave);padding:28px 8px}

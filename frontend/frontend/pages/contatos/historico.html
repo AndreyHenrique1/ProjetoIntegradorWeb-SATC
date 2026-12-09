@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Histórico de relacionamento · Alfa Comunicação e Conteúdo</title>
   <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/layout.css">
   <link rel="stylesheet" href="../../css/components.css">
@@ -24,7 +22,7 @@
       <div class="page-head">
         <h1>Histórico de relacionamento</h1>
         <div class="page-head-acoes">
-          <button class="btn sec" id="btnExportar" type="button">Exportar PDF</button>
+          <button class="btn sec" id="btnExportar" type="button"><i class="ph ph-file-pdf" aria-hidden="true"></i>Exportar PDF</button>
         </div>
       </div>
 
@@ -32,15 +30,15 @@
 
       <section class="stats" aria-label="Indicadores do histórico">
         <article class="stat">
-          <span class="stat-ico green"><svg class="ico"><use href="#i-clock"/></svg></span>
+          <span class="stat-ico green"><i class="ph ph-clock" aria-hidden="true"></i></span>
           <p>Horas realizadas hoje</p><strong id="hHoje">–</strong>
         </article>
         <article class="stat">
-          <span class="stat-ico blue"><svg class="ico"><use href="#i-clock"/></svg></span>
+          <span class="stat-ico blue"><i class="ph ph-calendar-blank" aria-hidden="true"></i></span>
           <p>Horas realizadas esta semana</p><strong id="hSemana">–</strong>
         </article>
         <article class="stat">
-          <span class="stat-ico red"><svg class="ico"><use href="#i-chat"/></svg></span>
+          <span class="stat-ico yellow"><i class="ph ph-warning-circle" aria-hidden="true"></i></span>
           <p>Registros em aberto</p><strong id="hAbertos">–</strong>
         </article>
       </section>
@@ -82,8 +80,8 @@
             </select>
           </div>
           <div class="acoes-filtro">
-            <button type="submit" class="btn peq">Filtrar</button>
-            <button type="button" class="btn sec peq" id="btnLimpar">Limpar</button>
+            <button type="submit" class="btn peq"><i class="ph ph-funnel" aria-hidden="true"></i>Filtrar</button>
+            <button type="button" class="btn sec peq" id="btnLimpar"><i class="ph ph-broom" aria-hidden="true"></i>Limpar</button>
           </div>
         </form>
       </section>

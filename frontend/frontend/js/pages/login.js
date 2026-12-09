@@ -13,11 +13,14 @@
   }
 
   $("verSenha").addEventListener("click", (e) => {
+    const btnVer = e.currentTarget;
     const mostrar = $("senha").type === "password";
     $("senha").type = mostrar ? "text" : "password";
-    e.target.textContent = mostrar ? "Ocultar" : "Mostrar";
-    e.target.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
-    e.target.setAttribute("aria-pressed", mostrar);
+    btnVer.innerHTML = mostrar
+      ? '<i class="ph ph-eye-slash" aria-hidden="true"></i>Ocultar'
+      : '<i class="ph ph-eye" aria-hidden="true"></i>Mostrar';
+    btnVer.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+    btnVer.setAttribute("aria-pressed", mostrar);
   });
 
   form.addEventListener("submit", async (e) => {
@@ -29,7 +32,7 @@
     if (!senha) return mostrarErro("Digite sua senha.", $("senha"));
 
     btn.disabled = true;
-    btn.textContent = "Entrando…";
+    btn.innerHTML = '<i class="ph ph-spinner" aria-hidden="true"></i>Entrando…';
     try {
       const r = await AuthApi.login(email, senha);
       if (r.ok) {
@@ -43,7 +46,7 @@
       mostrarErro("Não consegui conectar ao servidor. Verifique sua conexão.");
     } finally {
       btn.disabled = false;
-      btn.textContent = "Entrar";
+      btn.innerHTML = '<i class="ph ph-sign-in" aria-hidden="true"></i>Entrar';
     }
   });
 })();

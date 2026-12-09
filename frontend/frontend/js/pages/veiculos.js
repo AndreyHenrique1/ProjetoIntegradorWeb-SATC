@@ -36,8 +36,8 @@
         <td data-label="Telefone da redação">${esc(v.telefoneDaRedacao)}</td>
         <td data-label="Status"><span class="pill ${v.status ? "ativo" : "inativo"}">${v.status ? "Ativo" : "Inativo"}</span></td>
         <td class="acoes">
-          <button type="button" class="btn sec peq" data-acao="editar" aria-label="Editar ${esc(v.nome)}">Editar</button>
-          <button type="button" class="btn sec peq" data-acao="excluir" aria-label="Excluir ${esc(v.nome)}">Excluir</button>
+          <button type="button" class="btn sec peq" data-acao="editar" aria-label="Editar ${esc(v.nome)}"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Editar</button>
+          <button type="button" class="btn sec peq" data-acao="excluir" aria-label="Excluir ${esc(v.nome)}"><i class="ph ph-trash" aria-hidden="true"></i>Excluir</button>
         </td>
       </tr>`).join("");
 
@@ -195,8 +195,8 @@
         <td data-label="Tipo"><strong>${esc(t.nome)}</strong></td>
         <td data-label="Status"><span class="pill ${t.status ? "ativo" : "inativo"}">${t.status ? "Ativo" : "Inativo"}</span></td>
         <td class="acoes">
-          <button type="button" class="btn sec peq" data-tipo-acao="editar" aria-label="Editar ${esc(t.nome)}">Editar</button>
-          <button type="button" class="btn sec peq" data-tipo-acao="excluir" aria-label="Excluir ${esc(t.nome)}">Excluir</button>
+          <button type="button" class="btn sec peq" data-tipo-acao="editar" aria-label="Editar ${esc(t.nome)}"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Editar</button>
+          <button type="button" class="btn sec peq" data-tipo-acao="excluir" aria-label="Excluir ${esc(t.nome)}"><i class="ph ph-trash" aria-hidden="true"></i>Excluir</button>
         </td>
       </tr>`).join("");
     const estado = $("estadoTipos");

@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agenda · Alfa Comunicação e Conteúdo</title>
   <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/layout.css">
   <link rel="stylesheet" href="../../css/components.css">
@@ -23,8 +21,8 @@
       <div class="page-head">
         <h1>Agenda</h1>
         <div class="page-head-acoes">
-          <button class="btn sec" id="btnTags" type="button">Tags</button>
-          <button class="btn" id="btnNovo" type="button">Novo compromisso</button>
+          <button class="btn sec" id="btnTags" type="button"><i class="ph ph-tag" aria-hidden="true"></i>Tags</button>
+          <button class="btn" id="btnNovo" type="button"><i class="ph ph-plus" aria-hidden="true"></i>Novo compromisso</button>
         </div>
       </div>
 
@@ -46,9 +44,9 @@
         <section class="card" aria-label="Calendário do mês">
           <div class="mes-head">
             <h2 id="tituloMes" aria-live="polite"></h2>
-            <button type="button" class="btn sec peq" id="mesHoje">Hoje</button>
-            <button type="button" class="btn sec peq" id="mesAnt" aria-label="Mês anterior">‹</button>
-            <button type="button" class="btn sec peq" id="mesProx" aria-label="Próximo mês">›</button>
+            <button type="button" class="btn sec peq" id="mesHoje"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Hoje</button>
+            <button type="button" class="btn sec peq" id="mesAnt" aria-label="Mês anterior"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+            <button type="button" class="btn sec peq" id="mesProx" aria-label="Próximo mês"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
           </div>
           <div class="dias-semana" aria-hidden="true">
             <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
@@ -145,7 +143,7 @@
     <div style="padding:24px 28px">
       <div class="page-head" style="margin-bottom:12px">
         <h2 id="tagsTitulo" style="font-size:22px;font-weight:800;letter-spacing:-.02em">Tags</h2>
-        <button class="btn peq" id="btnNovaTag" type="button">Nova tag</button>
+        <button class="btn peq" id="btnNovaTag" type="button"><i class="ph ph-plus" aria-hidden="true"></i>Nova tag</button>
       </div>
       <p class="sub" style="margin-bottom:12px">Classifique os compromissos por cor e categoria.</p>
       <section aria-label="Lista de tags">

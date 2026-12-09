@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Entrar · Alfa Comunicação e Conteúdo</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/login.css">
 </head>
@@ -17,9 +15,9 @@
     <div class="brand-text">
       <h2>Sua assessoria, num só lugar.</h2>
       <ul>
-        <li>Agenda de compromissos e pendências</li>
-        <li>Clientes, jornalistas e veículos organizados</li>
-        <li>Histórico completo de relacionamento</li>
+        <li><i class="ph ph-calendar-check" aria-hidden="true"></i>Agenda de compromissos e pendências</li>
+        <li><i class="ph ph-address-book" aria-hidden="true"></i>Clientes, jornalistas e veículos organizados</li>
+        <li><i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i>Histórico completo de relacionamento</li>
       </ul>
     </div>
     <p class="brand-foot">© Alfa Comunicação e Conteúdo</p>
@@ -41,11 +39,11 @@
         <label for="senha">Senha</label>
         <div class="senha-wrap">
           <input type="password" id="senha" name="senha" autocomplete="current-password" placeholder="Sua senha" required>
-          <button type="button" id="verSenha" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+          <button type="button" id="verSenha" aria-label="Mostrar senha" aria-pressed="false"><i class="ph ph-eye" aria-hidden="true"></i>Mostrar</button>
         </div>
       </div>
 
-      <button type="submit" class="btn" id="entrar">Entrar</button>
+      <button type="submit" class="btn" id="entrar"><i class="ph ph-sign-in" aria-hidden="true"></i>Entrar</button>
     </form>
   </main>
 

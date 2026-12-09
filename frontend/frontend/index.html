@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard · Alfa Comunicação e Conteúdo</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
@@ -29,21 +27,21 @@
         <form class="filter" id="filtro">
           <label for="data" class="sr">Data</label>
           <input type="date" id="data">
-          <button class="btn" type="submit">Filtrar</button>
+          <button class="btn" type="submit"><i class="ph ph-funnel" aria-hidden="true"></i>Filtrar</button>
         </form>
       </div>
 
       <section class="stats" aria-label="Indicadores">
         <article class="stat">
-          <span class="stat-ico blue"><svg class="ico"><use href="#i-chat"/></svg></span>
+          <span class="stat-ico yellow"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i></span>
           <p>Atendimentos em aberto</p><strong id="sAbertos">–</strong>
         </article>
         <article class="stat">
-          <span class="stat-ico green"><svg class="ico"><use href="#i-clock"/></svg></span>
+          <span class="stat-ico green"><i class="ph ph-clock" aria-hidden="true"></i></span>
           <p id="lHoras">Horas realizadas hoje</p><strong id="sHoras">–</strong>
         </article>
         <article class="stat">
-          <span class="stat-ico red"><svg class="ico"><use href="#i-cal"/></svg></span>
+          <span class="stat-ico blue"><i class="ph ph-calendar-check" aria-hidden="true"></i></span>
           <p id="lComp">Compromissos hoje</p><strong id="sComp">–</strong>
         </article>
       </section>
@@ -52,7 +50,7 @@
         <section class="card" aria-labelledby="tComp">
           <div class="card-head">
             <h2 id="tComp">Compromissos hoje</h2>
-            <a href="pages/agenda/agenda.html">Ver agenda</a>
+            <a href="pages/agenda/agenda.html">Ver agenda <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           </div>
           <ul class="comp-list" id="compList" aria-live="polite"><li class="empty">Carregando…</li></ul>
         </section>
@@ -60,9 +58,9 @@
         <section class="card" aria-labelledby="tCont">
           <div class="card-head"><h2 id="tCont">Contatos ativos</h2></div>
           <ul class="contatos">
-            <li><span>Clientes cadastrados</span><b id="cCli">–</b></li>
-            <li><span>Funcionários cadastrados</span><b id="cFun">–</b></li>
-            <li><span>Veículos cadastrados</span><b id="cVei">–</b></li>
+            <li><span><i class="ph ph-buildings" aria-hidden="true"></i>Clientes cadastrados</span><b id="cCli">–</b></li>
+            <li><span><i class="ph ph-users" aria-hidden="true"></i>Funcionários cadastrados</span><b id="cFun">–</b></li>
+            <li><span><i class="ph ph-newspaper" aria-hidden="true"></i>Veículos cadastrados</span><b id="cVei">–</b></li>
           </ul>
         </section>
       </div>
