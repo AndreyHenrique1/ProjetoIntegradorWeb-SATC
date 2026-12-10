@@ -1,0 +1,38 @@
+:root {
+  --primary: #2a62a1;
+  --primary-hover: #20598f;
+  --primary-strong: #143d65;
+  --primary-soft: #e8f1fc;
+  --on-primary: #ffffff;
+  --on-primary-muted: #d9e8f9;
+  --accent: #e84742;
+  --bg: #f2f6fb;
+  --surface: #ffffff;
+  --surface-muted: #f5f8fc;
+  --border: #dde6f0;
+  --border-strong: #8899ac;
+  --text: #142841;
+  --text-muted: #4f637c;
+  --success: #136b52;
+  --success-soft: #e1f3ed;
+  --neutral-soft: #ebf0f5;
+  --danger: #9a3444;
+  --agenda: #51539a;
+  --field: var(--neutral-soft);
+  --surface-pressed: var(--border);
+
+  --shadow-overlay: 0 8px 24px 0 rgba(20, 40, 65, 0.08);
+
+  --font: 'Poppins', sans-serif;
+}
+
+.display-xl { font: 600 32px/40px var(--font); }
+.display-lg { font: 600 28px/36px var(--font); }
+.display-md { font: 600 22px/30px var(--font); }
+.display-sm { font: 600 18px/26px var(--font); }
+.body-md { font: 400 16px/24px var(--font); }
+.body-sm { font: 400 14px/22px var(--font); }
+.body-sm-strong { font: 500 14px/20px var(--font); }
+.caption { font: 400 12px/18px var(--font); }
+.caption-strong { font: 500 12px/16px var(--font); }
+.overline { font: 600 12px/16px var(--font); letter-spacing: 0.6px; text-transform: uppercase; }

@@ -1,0 +1,98 @@
+.login-pagina {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+}
+
+.login-form {
+  width: 440px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.login-logo {
+  width: 142.71px;
+  height: 40px;
+}
+
+.login-subtitulo {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+.login-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.login-input::placeholder {
+  color: var(--text-muted);
+}
+
+.login-input-senha {
+  position: relative;
+  display: block;
+}
+
+.login-input-senha .login-input {
+  padding-right: 48px;
+}
+
+.login-olho {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: grid;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+}
+
+.login-erro {
+  color: var(--danger);
+}
+
+.login-botao {
+  height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.login-botao:hover {
+  background: var(--primary-hover);
+}
+
+.login-botao:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.login-rodape {
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-muted);
+}
